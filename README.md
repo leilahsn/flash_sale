@@ -11,7 +11,6 @@ A Laravel REST API for temporary product reservations and order creation with li
 - MariaDB
 - Laravel Sanctum
 - Database Transactions
-- Pessimistic Locking (`lockForUpdate`)
 - Laravel Cache
 - Laravel Queue
 - Laravel Scheduler
@@ -45,7 +44,7 @@ A Laravel REST API for temporary product reservations and order creation with li
 ### 1. دریافت پروژه
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/leilahsn/flash_sale.git
 cd flash-sale-engine
 ```
 
