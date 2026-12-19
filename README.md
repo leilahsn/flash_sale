@@ -246,12 +246,8 @@ tests/
 
 موجودی قابل رزرو از فرمول زیر محاسبه می‌شود:
 
-```text
-Available Stock =
-Total Stock
-- Active Reservations
-- Confirmed Orders
-```
+Available Stock = Total Stock - Active Reservations - Confirmed Orders
+
 
 رزروهایی که زمان انقضای آن‌ها گذشته است، در محاسبه موجودی فعال در نظر گرفته نمی‌شوند.
 
@@ -346,11 +342,6 @@ php artisan reservations:expire
 php artisan schedule:work
 ```
 
-در محیط Production باید Cron مربوط به Laravel Scheduler تنظیم شود:
-
-```cron
-* * * * * cd /path/to/flash-sale-engine && php artisan schedule:run >> /dev/null 2>&1
-```
 
 ## Queue و پردازش پس از سفارش
 
@@ -418,16 +409,13 @@ php artisan test --filter=OrderTest
 6. جلوگیری از رزرو محصول غیرفعال
 7. جلوگیری از رزرو محصول بدون موجودی قابل رزرو
 
-> تست رقابت دو کاربر در نسخه فعلی، درخواست‌ها را به‌صورت متوالی اجرا می‌کند. برای اثبات رفتار واقعی در شرایط همزمانی، باید تست Integration جداگانه با دو اتصال مستقل به MariaDB و اجرای همزمان درخواست‌ها انجام شود. همچنین برای اعتبارسنجی واقعی `lockForUpdate` باید از دیتابیسی استفاده شود که قفل سطری را پشتیبانی کند؛ SQLite جایگزین مناسبی برای این تست نیست.
 
 ## نکات امنیتی
 
 - رمز عبور کاربران به‌صورت Hash ذخیره می‌شود.
 - مسیرهای خصوصی API با Laravel Sanctum محافظت می‌شوند.
 - کاربران فقط به رزروهای متعلق به خود دسترسی دارند.
-- Endpoint ورود دارای Rate Limiting است.
-- اطلاعات محرمانه نباید در Git Commit شوند.
-- فایل `.env` نباید در Repository قرار بگیرد.
+
 
 ## تصمیمات فنی
 
@@ -438,9 +426,3 @@ php artisan test --filter=OrderTest
 - استفاده از Queue برای پردازش‌های غیرهمزمان
 - استفاده از Scheduler برای مدیریت انقضای رزروها
 - استفاده از Cache Versioning برای Invalidation
-
----
-
-## License
-
-This project was developed as a technical assignment.
